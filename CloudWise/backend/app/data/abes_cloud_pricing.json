@@ -1,0 +1,146 @@
+{
+  "provider_name": "ABES Cloud",
+  "region": "ap-abes-1 (Ghaziabad Campus)",
+  "currency": "INR",
+  "currency_symbol": "₹",
+  "version": "2026.2",
+  "last_updated": "2026-12-19",
+  "notes": "Single source of truth for CloudWise (Cloud Hackathon 2026 · Problem 2). Edit system_parameters or rate_card here — nothing is really charged.",
+  "system_parameters": {
+    "target_utilisation": 0.7,
+    "min_instances": 1,
+    "scale_up_delay_hours": 1,
+    "month_days": 30,
+    "hours_per_month": 720,
+    "reserved_discount_pct": 0.4,
+    "on_premise_amortisation_months": 36
+  },
+  "rate_card": {
+    "iaas_vms": [
+      {
+        "id": "iaas_small",
+        "name": "IaaS VM Small",
+        "specs": "2 vCPU, 4 GB RAM",
+        "vcpus": 2,
+        "ram_gb": 4,
+        "price_per_hour": 4.0,
+        "capacity_rps": 100
+      },
+      {
+        "id": "iaas_medium",
+        "name": "IaaS VM Medium",
+        "specs": "4 vCPU, 8 GB RAM",
+        "vcpus": 4,
+        "ram_gb": 8,
+        "price_per_hour": 8.0,
+        "capacity_rps": 200
+      },
+      {
+        "id": "iaas_large",
+        "name": "IaaS VM Large",
+        "specs": "8 vCPU, 16 GB RAM",
+        "vcpus": 8,
+        "ram_gb": 16,
+        "price_per_hour": 16.0,
+        "capacity_rps": 400
+      }
+    ],
+    "reserved_iaas_discount": 0.4,
+    "paas": {
+      "id": "paas_app",
+      "name": "PaaS App Instance",
+      "specs": "Managed container, scales 1 at a time",
+      "price_per_hour": 6.0,
+      "capacity_rps": 150
+    },
+    "saas": {
+      "id": "saas_sub",
+      "name": "SaaS Subscription",
+      "specs": "Per user / month · Unlimited capacity",
+      "price_per_user_month": 150.0
+    },
+    "on_premise": {
+      "id": "on_prem_server",
+      "name": "On-Premise Server (= VM Large)",
+      "specs": "8 vCPU, 16 GB RAM · 36-month amortisation",
+      "one_time_cost": 240000.0,
+      "amortisation_months": 36,
+      "monthly_power_upkeep": 3000.0,
+      "capacity_rps": 400
+    },
+    "storage_per_gb_month": 2.0,
+    "data_transfer_out_per_gb": 5.0
+  },
+  "traffic_templates": {
+    "college_erp": {
+      "id": "college_erp",
+      "name": "College ERP",
+      "description": "Sharp morning attendance & midday exam portal spikes, quiet nights.",
+      "default_users": 800,
+      "default_storage_gb": 250,
+      "default_data_out_gb": 400,
+      "curve": [
+        15, 10, 8, 8, 12, 25,
+        65, 140, 290, 420, 480, 450,
+        280, 360, 440, 410, 260, 150,
+        110, 130, 120, 85, 50, 25
+      ]
+    },
+    "food_delivery": {
+      "id": "food_delivery",
+      "name": "Food Delivery Startup",
+      "description": "Twin lunch & dinner rush peaks around 12:00–14:00 and 19:00–22:00.",
+      "default_users": 1200,
+      "default_storage_gb": 180,
+      "default_data_out_gb": 650,
+      "curve": [
+        45, 25, 18, 12, 15, 22,
+        40, 85, 140, 180, 260, 440,
+        560, 490, 240, 170, 210, 310,
+        490, 620, 580, 390, 190, 95
+      ]
+    },
+    "saas_startup": {
+      "id": "saas_startup",
+      "name": "B2B SaaS Dashboard",
+      "description": "Steady 9-to-6 office hours usage with minimal overnight traffic.",
+      "default_users": 180,
+      "default_storage_gb": 120,
+      "default_data_out_gb": 200,
+      "curve": [
+        10, 8, 6, 6, 8, 15,
+        30, 65, 110, 160, 190, 185,
+        120, 155, 180, 175, 140, 85,
+        45, 30, 22, 18, 14, 12
+      ]
+    },
+    "exam_results": {
+      "id": "exam_results",
+      "name": "Exam Results Day",
+      "description": "Extreme sudden traffic surge when results publish at 11:00 and 15:00.",
+      "default_users": 2500,
+      "default_storage_gb": 100,
+      "default_data_out_gb": 900,
+      "curve": [
+        20, 15, 12, 10, 15, 30,
+        60, 110, 180, 260, 450, 920,
+        880, 640, 420, 760, 680, 410,
+        240, 170, 120, 80, 45, 25
+      ]
+    },
+    "steady_api": {
+      "id": "steady_api",
+      "name": "24/7 Steady API",
+      "description": "Predictable global traffic ideal for comparing reserved vs on-demand.",
+      "default_users": 400,
+      "default_storage_gb": 300,
+      "default_data_out_gb": 500,
+      "curve": [
+        210, 200, 195, 190, 205, 220,
+        240, 260, 280, 295, 310, 320,
+        310, 300, 305, 290, 275, 265,
+        255, 245, 240, 230, 225, 215
+      ]
+    }
+  }
+}

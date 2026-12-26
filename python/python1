@@ -1,0 +1,167 @@
+
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import math
+import random
+import os
+
+# Poster size
+W, H = 800, 1000
+img = Image.new("RGB", (W, H), "#360d25")
+draw = ImageDraw.Draw(img)
+
+# Background gradient
+for y in range(H):
+    t = y / H
+    color = (
+        int(50 + 60 * t),
+        int(10 + 12 * t),
+        int(35 - 12 * t)
+    )
+    draw.line((0, y, W, y), fill=color)
+
+# Golden border
+draw.rounded_rectangle(
+    (18, 18, 782, 982),
+    radius=25, outline="#ffd76a", width=5
+)
+draw.rounded_rectangle(
+    (32, 32, 768, 968),
+    radius=20, outline="#b88632", width=2
+)
+
+# Golden halo
+glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+gd = ImageDraw.Draw(glow)
+gd.ellipse((170, 210, 630, 670), fill=(255, 190, 55, 100))
+glow = glow.filter(ImageFilter.GaussianBlur(45))
+img = Image.alpha_composite(img.convert("RGBA"), glow)
+draw = ImageDraw.Draw(img)
+
+gold = "#ffdf85"
+light_gold = "#fff2bf"
+pink = "#ed639f"
+
+# Decorative mandala
+cx, cy = 400, 440
+for radius in [145, 165, 185]:
+    draw.ellipse(
+        (cx-radius, cy-radius, cx+radius, cy+radius),
+        outline=gold, width=2
+    )
+
+for angle in range(0, 360, 12):
+    a = math.radians(angle)
+    x1 = cx + 145 * math.cos(a)
+    y1 = cy + 145 * math.sin(a)
+    x2 = cx + 185 * math.cos(a)
+    y2 = cy + 185 * math.sin(a)
+    draw.line((x1, y1, x2, y2), fill=gold, width=2)
+    draw.ellipse((x2-4, y2-4, x2+4, y2+4), fill=light_gold)
+
+# Lotus flowers
+def lotus(x, y, scale=1):
+    for i in range(9):
+        angle = 2 * math.pi * i / 9
+        px = x + math.cos(angle) * 22 * scale
+        py = y + math.sin(angle) * 10 * scale
+        draw.ellipse(
+            (px-15*scale, py-29*scale,
+             px+15*scale, py+29*scale),
+            fill=pink, outline=gold, width=2
+        )
+    draw.ellipse(
+        (x-13*scale, y-10*scale,
+         x+13*scale, y+10*scale),
+        fill=gold
+    )
+
+lotus(180, 650)
+lotus(620, 650)
+lotus(400, 690, 1.2)
+
+# Decorative diya
+def diya(x, y, scale=1):
+    # Flame
+    draw.polygon([
+        (x, y-55*scale),
+        (x-15*scale, y-28*scale),
+        (x, y-18*scale),
+        (x+15*scale, y-28*scale)
+    ], fill="#ffb52e")
+
+    draw.ellipse(
+        (x-5*scale, y-39*scale,
+         x+5*scale, y-23*scale),
+        fill="#fff5b0"
+    )
+
+    # Diya bowl
+    draw.pieslice(
+        (x-34*scale, y-25*scale,
+         x+34*scale, y+25*scale),
+        0, 180, fill="#e89a28", outline=gold, width=3
+    )
+    draw.arc(
+        (x-34*scale, y-25*scale,
+         x+34*scale, y+25*scale),
+        0, 180, fill=light_gold, width=3
+    )
+
+diya(100, 790)
+diya(700, 790)
+diya(240, 860, 0.8)
+diya(560, 860, 0.8)
+
+# Golden sparkles
+random.seed(10)
+for _ in range(100):
+    x = random.randint(55, 745)
+    y = random.randint(180, 900)
+    r = random.choice([1, 2, 3])
+    draw.ellipse(
+        (x-r, y-r, x+r, y+r),
+        fill=random.choice([gold, light_gold, "#ffad42"])
+    )
+
+# Find Hindi font on Windows
+font_paths = [
+    r"C:\Windows\Fonts\Nirmala.ttf",
+    r"C:\Windows\Fonts\mangal.ttf",
+    r"C:\Windows\Fonts\NirmalaB.ttf"
+]
+
+def get_font(size):
+    for path in font_paths:
+        if os.path.exists(path):
+            try:
+                return ImageFont.truetype(path, size)
+            except OSError:
+                pass
+    return ImageFont.load_default()
+
+def center_text(text, y, size, color):
+    font = get_font(size)
+    box = draw.textbbox((0, 0), text, font=font)
+    x = (W - (box[2] - box[0])) // 2
+    draw.text((x, y), text, font=font, fill=color,
+              stroke_width=1, stroke_fill="#9b6423")
+
+# Poster text
+center_text("शुभ दीपावली", 75, 54, light_gold)
+center_text("॥ श्री गणेशाय नमः ॥", 150, 26, gold)
+center_text("माँ लक्ष्मी • भगवान गणेश", 745, 30, light_gold)
+center_text("सुख • समृद्धि • शांति", 795, 25, gold)
+center_text("दीपावली की हार्दिक शुभकामनाएँ", 915, 23, light_gold)
+
+# Save poster in the same folder as this Python file
+output_path = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "golden_diwali_poster.png"
+)
+img.convert("RGB").save(output_path)
+
+print("Poster saved successfully!")
+print("Image location:", output_path)
+
+# Open the image automatically
+os.startfile(output_path)

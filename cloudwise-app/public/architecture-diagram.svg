@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="980" height="420" rx="16" fill="#f4f8fd" />
+  <rect x="16" y="16" width="948" height="388" rx="12" fill="#ffffff" stroke="#dbe4f0" />
+
+  <!-- Title -->
+  <text x="40" y="54" font-size="20" font-weight="700" fill="#0f172a">CloudWise — Technical Architecture Diagram</text>
+  <text x="40" y="76" font-size="12" fill="#475569">Zero-cost, stateless Next.js on Vercel + Neon PostgreSQL (Free Tier) · Cloud Hackathon 2026 · Problem 2</text>
+
+  <!-- Vercel Boundary -->
+  <rect x="230" y="102" width="490" height="236" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="6 4" stroke-width="1.5" />
+  <text x="248" y="124" font-size="11" font-weight="700" fill="#1d4ed8">VERCEL HOBBY (FREE TIER · PAAS / SERVERLESS)</text>
+
+  <!-- Box 1: User Browser -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="168" width="150" height="112" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+    <rect x="40" y="168" width="150" height="28" rx="10" fill="#0f172a" />
+    <rect x="40" y="186" width="150" height="10" fill="#0f172a" />
+    <text x="115" y="187" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">CLIENT / BROWSER</text>
+    <text x="115" y="218" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">Student / Evaluator</text>
+    <text x="115" y="238" font-size="10.5" fill="#475569" text-anchor="middle">Desktop &amp; Mobile UI</text>
+    <text x="115" y="255" font-size="10.5" fill="#475569" text-anchor="middle">Recharts + Print PDF</text>
+  </g>
+
+  <!-- Box 2: Next.js Frontend -->
+  <g filter="url(#shadow)">
+    <rect x="255" y="142" width="190" height="170" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.4" />
+    <rect x="255" y="142" width="190" height="30" rx="10" fill="#1d4ed8" />
+    <rect x="255" y="160" width="190" height="12" fill="#1d4ed8" />
+    <text x="350" y="162" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">FRONTEND (NEXT.JS UI)</text>
+    <text x="272" y="196" font-size="11" font-weight="600" fill="#0f172a">• / Dashboard &amp; Simulator</text>
+    <text x="272" y="218" font-size="11" font-weight="600" fill="#0f172a">• /how-we-decide Rules</text>
+    <text x="272" y="240" font-size="11" font-weight="600" fill="#0f172a">• /scenarios Saved List</text>
+    <text x="272" y="262" font-size="11" font-weight="600" fill="#0f172a">• /scenario/[id] Share URL</text>
+    <text x="272" y="284" font-size="11" font-weight="600" fill="#0f172a">• /compare Side-by-Side</text>
+  </g>
+
+  <!-- Box 3: Next.js Serverless API -->
+  <g filter="url(#shadow)">
+    <rect x="495" y="142" width="200" height="170" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.4" />
+    <rect x="495" y="142" width="200" height="30" rx="10" fill="#2563eb" />
+    <rect x="495" y="160" width="200" height="12" fill="#2563eb" />
+    <text x="595" y="162" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">SERVERLESS API ROUTES</text>
+    <text x="512" y="194" font-size="11" font-weight="600" fill="#0f172a">• POST /api/estimate</text>
+    <text x="512" y="215" font-size="11" font-weight="600" fill="#0f172a">• GET /health &amp; /api/health</text>
+    <text x="512" y="236" font-size="11" font-weight="600" fill="#0f172a">• GET/POST /api/scenarios</text>
+    <text x="512" y="257" font-size="11" font-weight="600" fill="#0f172a">• GET/DEL /api/scenarios/[id]</text>
+    <rect x="510" y="271" width="170" height="28" rx="6" fill="#eff6ff" stroke="#bfdbfe" />
+    <text x="595" y="289" font-size="10" font-weight="600" fill="#1e40af" text-anchor="middle">calculator · elasticity · rules</text>
+  </g>
+
+  <!-- Box 4: Neon PostgreSQL -->
+  <g filter="url(#shadow)">
+    <rect x="758" y="168" width="182" height="112" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.5" />
+    <rect x="758" y="168" width="182" height="28" rx="10" fill="#0f766e" />
+    <rect x="758" y="186" width="182" height="10" fill="#0f766e" />
+    <text x="849" y="187" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">NEON POSTGRESQL (DB)</text>
+    <text x="849" y="218" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">scenarios table (JSONB)</text>
+    <text x="849" y="238" font-size="10.5" fill="#475569" text-anchor="middle">Serverless Postgres · TLS</text>
+    <text x="849" y="255" font-size="10.5" fill="#0f766e" font-weight="600" text-anchor="middle">Free Tier · 1 GB · Scale-to-0</text>
+  </g>
+
+  <!-- Arrows -->
+  <line x1="190" y1="224" x2="253" y2="224" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="221" y="215" font-size="9.5" fill="#1e40af" text-anchor="middle" font-weight="600">HTTPS</text>
+
+  <line x1="445" y1="224" x2="493" y2="224" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="469" y="215" font-size="9.5" fill="#1e40af" text-anchor="middle" font-weight="600">JSON</text>
+
+  <line x1="695" y1="224" x2="756" y2="224" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="726" y="215" font-size="9.5" fill="#0f766e" text-anchor="middle" font-weight="600">SQL</text>
+
+  <!-- Bottom strip: GitHub + Config -->
+  <rect x="40" y="352" width="900" height="36" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+  <text x="58" y="375" font-size="11" fill="#334155">
+    <tspan font-weight="700" fill="#0f172a">Source Control:</tspan> GitHub (Public Repo) → Auto-deploy on Vercel ·
+    <tspan font-weight="700" fill="#0f172a">Single Config:</tspan> src/config/cloudwise.config.ts ·
+    <tspan font-weight="700" fill="#0f172a">Stateless:</tspan> Zero in-memory persistence
+  </text>
+</svg>
